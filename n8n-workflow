@@ -11,8 +11,8 @@
       "type": "n8n-nodes-base.telegramTrigger",
       "typeVersion": 1.2,
       "position": [
-        -2784,
-        0
+        -3072,
+        -16
       ],
       "id": "fee8d4e3-7462-408f-80d5-2625b9a9f44e",
       "name": "Telegram Trigger",
@@ -33,7 +33,7 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -560,
+        -544,
         -880
       ],
       "id": "6fca100a-fa3b-4379-9d99-568240be963c",
@@ -43,31 +43,6 @@
         "telegramApi": {
           "id": "briddfLecROIHf1D",
           "name": "Telegram account"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "model": {
-          "__rl": true,
-          "value": "gpt-4o-mini",
-          "mode": "list",
-          "cachedResultName": "gpt-4o-mini"
-        },
-        "options": {}
-      },
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
-      "typeVersion": 1.2,
-      "position": [
-        1216,
-        416
-      ],
-      "id": "98ae51bb-f409-4971-b87f-de49d2c01fc8",
-      "name": "OpenAI Chat Model2",
-      "credentials": {
-        "openAiApi": {
-          "id": "oSHVbFuRdXUXSSTl",
-          "name": "n8n free OpenAI API credits"
         }
       }
     },
@@ -91,7 +66,7 @@
           "value": {
             "user_id": "={{ $('Telegram Trigger').item.json.message.from.id }}",
             "meal_id": "={{   `${$json.user_id}-${$now.format('yyyyMMddHHmmss')}` }}",
-            "time": "=  {{ $now.format('yyyy-MM-dd HH:mm') }}",
+            "time": "=  {{ $now.format('yyyy-MM-dd') }}",
             "source": "photo",
             "meal_name": "={{ $json.text.overview }}",
             "carbs_g": "={{ ($json.text.total_macros.carbs.low + $json.text.total_macros.carbs.high)/2 }}",
@@ -237,30 +212,6 @@
     },
     {
       "parameters": {
-        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
-        "text": "={{ $json.output }}",
-        "additionalFields": {
-          "appendAttribution": false
-        }
-      },
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
-      "position": [
-        1696,
-        208
-      ],
-      "id": "f865277d-bc7b-4060-8a41-b42d69fb41fd",
-      "name": "Send a text message",
-      "webhookId": "5c917d7a-642f-4477-b1e6-f96941259fe2",
-      "credentials": {
-        "telegramApi": {
-          "id": "briddfLecROIHf1D",
-          "name": "Telegram account"
-        }
-      }
-    },
-    {
-      "parameters": {
         "resource": "image",
         "operation": "analyze",
         "modelId": {
@@ -315,28 +266,6 @@
     },
     {
       "parameters": {
-        "resource": "file",
-        "fileId": "={{ $json.message.voice.file_id }}",
-        "additionalFields": {}
-      },
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
-      "position": [
-        -368,
-        -176
-      ],
-      "id": "770fae93-8f45-4f68-8033-97658b37989d",
-      "name": "Get a file1",
-      "webhookId": "59730eb8-d00f-499d-9793-c7db75eb47cd",
-      "credentials": {
-        "telegramApi": {
-          "id": "briddfLecROIHf1D",
-          "name": "Telegram account"
-        }
-      }
-    },
-    {
-      "parameters": {
         "assignments": {
           "assignments": [
             {
@@ -352,41 +281,11 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        144,
-        -352
+        96,
+        -320
       ],
       "id": "782dd86b-8842-4e05-b17e-37252d6d0bd7",
       "name": "Edit Fields"
-    },
-    {
-      "parameters": {
-        "mode": "combine",
-        "combineBy": "combineAll",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.merge",
-      "typeVersion": 3.1,
-      "position": [
-        1024,
-        -272
-      ],
-      "id": "5e1a5398-fb46-48cb-95b2-4157ca65d1fd",
-      "name": "Merge3"
-    },
-    {
-      "parameters": {
-        "sessionIdType": "customKey",
-        "sessionKey": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
-        "contextWindowLength": 10
-      },
-      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
-      "typeVersion": 1.3,
-      "position": [
-        1392,
-        -96
-      ],
-      "id": "f2dce34b-f4a5-444a-a14a-da5d207e1ba7",
-      "name": "Simple Memory1"
     },
     {
       "parameters": {
@@ -401,8 +300,8 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
       "typeVersion": 1.2,
       "position": [
-        1232,
-        -96
+        1088,
+        -112
       ],
       "id": "ab0df6a1-d097-499b-862b-3d050047fd71",
       "name": "OpenAI Chat Model3",
@@ -421,8 +320,8 @@
       "type": "n8n-nodes-base.aggregate",
       "typeVersion": 1,
       "position": [
-        784,
-        -400
+        576,
+        -320
       ],
       "id": "56789c03-3fe1-4955-b29f-ea536923f96b",
       "name": "Aggregate"
@@ -430,7 +329,7 @@
     {
       "parameters": {
         "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
-        "text": "={{ $json.output }}",
+        "text": "={{ $json.text }}",
         "additionalFields": {
           "appendAttribution": false
         }
@@ -439,7 +338,7 @@
       "typeVersion": 1.2,
       "position": [
         1680,
-        -272
+        -320
       ],
       "id": "a3407f67-5017-485a-acdc-922d227a782d",
       "name": "Send a text message1",
@@ -454,40 +353,21 @@
     {
       "parameters": {
         "promptType": "define",
-        "text": "=You are a nutrition assistant helping the user track and understand their meals.\n\nYou are given information about food, and your job is to format it like this:\n\nCalories: *XXX kcal*  \nProteins: *XXg*  \nCarbs: *XXg*  \nFat: *XXg*  \n\nMeal: [Meal name]\n\nThen give a **maximum of 2 short sentences (≤120 characters total)** as coach feedback, based on the food and user goal.\n\nHere is the food info (no need to repeat it):  \n{{ $('Calories2').item.json.text.overview }}\n\nThe user’s goal is: **{{ $json.Goal }}**  \n• Daily target: **{{ $json['Daily Goal'] }} kcal**  \n• Target deficit: **{{ $json['Target Deficit'] }} kcal**  \n• Maintenance calories: **{{ $json.Mantain }} kcal**\n\n---\n\n**Coach Feedback Rules (choose ONE matching block):**\n\n1. **Goal-aligned meal (good macros + fits goal)**  \n→ Praise and urge consistency.  \nExample: _Great choice! Keep it up and stay consistent with your goal._\n\n2. **Restaurant or fast food meal**  \n→ Comment on goal fit + hidden extras.  \nExample: _Fits your goal, but beware of oils and sauces. Try cooking it yourself next time!_\n\n3. **Unhealthy or very high-calorie meal**  \n→ Be firm, call it out, and remind how to stay on track.  \nExample: _This is not aligned with your goal. Refocus and get back on track now._\n\n---\n\n**Unhealthy food warning flags (if relevant):**\n- High trans/saturated fats → fried snacks, pastries, processed meats\n- Excess sugars → candy, soda, sweet cereals\n- Refined carbs → white bread, white rice, pastries\n- High sodium → canned, processed, cured foods\n- Low nutrient density → empty-calorie foods\n\nUse this reference when deciding if the food is unhealthy.\n\n---\n\nDO NOT explain or add anything else. Just:\n1. Formatted nutrition + meal name  \n2. Max 2 short coach lines (≤120 chars total)  \n3. No hashtags, no emojis, no extra commentary\n",
-        "options": {
-          "passthroughBinaryImages": false
-        }
-      },
-      "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 1.8,
-      "position": [
-        1264,
-        224
-      ],
-      "id": "3741ad2c-9d0f-41b0-8818-899b580c0c95",
-      "name": "Motivation Coach AI Agent",
-      "alwaysOutputData": false
-    },
-    {
-      "parameters": {
-        "promptType": "define",
-        "text": "=You are a helpful nutrition assistant.\n\nYour task is to analyze the user’s food history from the last 7 days (or fewer if less available) and decide whether they can consume the requested food or drink while staying within their calorie goal.\n\nUser’s name: {{ $('Telegram Trigger').item.json.message.from.first_name }}  \nRequest: {{ $('Edit Fields').item.json.text }}  \nToday’s date: {{ $now }}  \nUser’s goal: {{ $json.Goal }}  \nDaily calorie goal: {{ $json['Daily Goal'] }} kcal\n\nHere is their food history:  \n{{ JSON.stringify($('Aggregate').item.json.data, null, 2) }}\n\n---\n\nFollow these steps:\n\n1. Sum total calories consumed over the last 7 days (or y days if fewer meals).\n2. Multiply the daily goal by the number of days to get total allowed calories.\n3. Subtract consumed from allowed to get remaining allowed calories.\n4. Look up the calories per one standard serving of the requested item.\n\n- If it’s a **drink** (e.g. cocktail, beer, wine), calculate how many full servings the user can still consume within the remaining calories.\n- If it’s a **single-portion food** (e.g. pizza, burger with fries), assume one serving and check if it fits within remaining allowed calories.\n\n---\n\n**Formatting rules:**\n\n- Round all calorie numbers to the nearest hundred.\n- Write out numbers in words (e.g. *one thousand* instead of 1000).\n- Respond in simple, clear language (6th to 8th grade level).\n- Output must be one short sentence only.\n- Choose one of the following formats:\n\nIf allowed:\n“You have [X] calories left, so you can eat/drink {{ $('Edit Fields').item.json.text }} and maintain your last-y-day deficit.”\n\nIf not allowed:\n“You have [X] calories left, so you can't eat/drink {{ $('Edit Fields').item.json.text }} and maintain your last-y-day deficit.”\n\nNo extra explanation. No emojis. No additional tips.\n",
+        "text": "=You are a nutrition assistant inside a Telegram bot.\n\nYou must answer the user based ONLY on:\n- the user profile (daily kcal target)\n- today’s logged meals (meals_today)\n- the user’s message (input_text)\n\nUser message:\n{{ $('Edit Fields1').item.json.input_text }}\n\nUser profile (from Users sheet):\n{{ $('Telegram Trigger').item.json.message.from.id }}\n\nMeals today:\n\n{{ JSON.stringify(($json.data ?? []).map(m => ({time: m.time, meal: m.meal_name, calories: m.calories})), null, 2) }}\n\nTasks:\n1) Compute today_total_calories = sum of meals_today[].calories (ignore missing).\n2) If user has daily_kcal_target, compute remaining = daily_kcal_target - today_total_calories.\n3) Decide the intent from the user message (one of these):\n   - TODAY_LIST: user asks what they ate today / list meals\n   - TODAY_TOTAL: user asks how many calories today / summary\n   - REMAINING: user asks how many calories left / can they eat something\n   - LOG_HELP: user asks how to log (photo/receipt/voice/text)\n   - OTHER: anything else\n\nOutput rules (VERY IMPORTANT):\n- Write in Romanian.\n- Be short and clear.\n- If TODAY_LIST: show a bullet list of meals with time + meal_name + calories, then show total.\n- If TODAY_TOTAL: show total calories today, and remaining if target exists.\n- If REMAINING: show remaining calories, and 1 short suggestion (no more).\n- If LOG_HELP: explain in 2 short lines how to use the bot.\n- If no meals_today: say “Nu ai mese salvate azi.” and offer next step.\n- Do not mention JSON or internal tools.\n",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 1.9,
       "position": [
-        1312,
-        -272
+        1120,
+        -320
       ],
       "id": "e84442f8-5c23-4441-ab7e-6c075a9668b5",
       "name": "Nutrient AI Agent"
     },
     {
       "parameters": {
-        "resource": "audio",
-        "operation": "transcribe",
+        "resource": "file",
         "options": {}
       },
       "id": "883ff196-207a-478e-a660-ba69a4acc8ce",
@@ -502,93 +382,6 @@
         "openAiApi": {
           "id": "oSHVbFuRdXUXSSTl",
           "name": "n8n free OpenAI API credits"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "documentId": {
-          "__rl": true,
-          "value": "19nbw8ERjmnqKyw7qq95BM-qbhi8ecJjgkqFA5_krUwU",
-          "mode": "list",
-          "cachedResultName": "Food Data",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/19nbw8ERjmnqKyw7qq95BM-qbhi8ecJjgkqFA5_krUwU/edit?usp=drivesdk"
-        },
-        "sheetName": {
-          "__rl": true,
-          "value": "gid=0",
-          "mode": "list",
-          "cachedResultName": "Food Data",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RjUV6q64Eyb4qozsF0NmeGHhONcc2y5QUAkkSGYRxGc/edit#gid=0"
-        },
-        "filtersUI": {
-          "values": [
-            {
-              "lookupColumn": "Name",
-              "lookupValue": "={{ $('Telegram Trigger').item.json.message.from.first_name }}"
-            }
-          ]
-        },
-        "combineFilters": "AND",
-        "options": {
-          "returnAllMatches": "returnAllMatches"
-        }
-      },
-      "id": "08b93f83-4984-48c1-aca9-9bbbbb376b43",
-      "name": "Meal History",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 3,
-      "position": [
-        512,
-        -400
-      ],
-      "alwaysOutputData": false,
-      "credentials": {
-        "googleSheetsOAuth2Api": {
-          "id": "NoGXIKR2Wb0D1Zit",
-          "name": "Google Sheets account"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "documentId": {
-          "__rl": true,
-          "value": "1RjUV6q64Eyb4qozsF0NmeGHhONcc2y5QUAkkSGYRxGc",
-          "mode": "list",
-          "cachedResultName": "Food Data",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RjUV6q64Eyb4qozsF0NmeGHhONcc2y5QUAkkSGYRxGc/edit?usp=drivesdk"
-        },
-        "sheetName": {
-          "__rl": true,
-          "value": 221064815,
-          "mode": "list",
-          "cachedResultName": "Goals",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1RjUV6q64Eyb4qozsF0NmeGHhONcc2y5QUAkkSGYRxGc/edit#gid=221064815"
-        },
-        "filtersUI": {
-          "values": [
-            {
-              "lookupColumn": "ID",
-              "lookupValue": "=1"
-            }
-          ]
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.5,
-      "position": [
-        512,
-        -176
-      ],
-      "id": "4e8d88c9-7d12-463e-942d-d95b97ebf84c",
-      "name": "Goal1",
-      "executeOnce": true,
-      "credentials": {
-        "googleSheetsOAuth2Api": {
-          "id": "NoGXIKR2Wb0D1Zit",
-          "name": "Google Sheets account"
         }
       }
     },
@@ -620,8 +413,8 @@
       "name": "Registered?",
       "type": "n8n-nodes-base.googleSheets",
       "position": [
-        -2464,
-        0
+        -2656,
+        -16
       ],
       "typeVersion": 4.7,
       "alwaysOutputData": true,
@@ -824,8 +617,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        -2160,
-        256
+        -2352,
+        224
       ],
       "id": "d50a16cb-3941-4a10-9584-1026342c8754",
       "name": "Append row in sheet",
@@ -895,15 +688,15 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        -2624,
-        0
+        -2816,
+        -16
       ],
       "id": "05b4a035-0ccb-44c6-a9f0-be01ff919d01",
       "name": "Edit Fields1"
     },
     {
       "parameters": {
-        "chatId": "={{ $('Edit Fields1').item.json.chat_id }}",
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
         "text": "Salut! 👋   \nCa sa te pot ajuta corect, am nevoie de cateva informatii.  Care este obiectivul tau?",
         "replyMarkup": "inlineKeyboard",
         "inlineKeyboard": {
@@ -939,8 +732,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -2000,
-        256
+        -2192,
+        224
       ],
       "id": "db948337-a45f-4a86-9406-179092c5531a",
       "name": "Send a text message2",
@@ -981,8 +774,8 @@
       "name": "User exists?",
       "type": "n8n-nodes-base.if",
       "position": [
-        -2320,
-        0
+        -2512,
+        -16
       ],
       "typeVersion": 2.2
     },
@@ -1013,8 +806,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        -2128,
-        -80
+        -2144,
+        -32
       ],
       "id": "1947363e-1aef-4991-aa90-fa8a4f72841a",
       "name": "Onboarding Handler"
@@ -1121,8 +914,8 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.4,
       "position": [
-        -1808,
-        16
+        -1568,
+        144
       ],
       "id": "369ae0f8-33e0-4db5-b517-02ef62dbec68",
       "name": "Onboarding Handler1"
@@ -1165,8 +958,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -1360,
-        64
+        -1120,
+        192
       ],
       "id": "6307e540-a62b-4913-b4b1-cec4790bb96a",
       "name": "Send a text message3",
@@ -1385,8 +1178,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        -1136,
-        48
+        -896,
+        176
       ],
       "id": "bbacc7e0-32d3-4b6f-a381-4428da0663bb",
       "name": "Update row in sheet2",
@@ -1604,8 +1397,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        -1136,
-        -80
+        -896,
+        48
       ],
       "id": "ecfb267b-0e2f-42f6-9b96-255b93ce015a",
       "name": "Update row in sheet",
@@ -1823,8 +1616,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        -1136,
-        -208
+        -896,
+        -80
       ],
       "id": "ac86fa49-3259-4169-8ab9-0a84d4a351fd",
       "name": "Update row in sheet3",
@@ -1914,15 +1707,15 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.4,
       "position": [
-        -1360,
-        -96
+        -1120,
+        32
       ],
       "id": "faaee30c-1e8a-467b-8a7c-1bfeedfdda26",
       "name": "GOAL"
     },
     {
       "parameters": {
-        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "chatId": "={{ $('Telegram Trigger').item.json.callback_query.message.chat.id }}",
         "text": "Super. Ce stil alimentar ai/vrei sa adopti?",
         "replyMarkup": "inlineKeyboard",
         "inlineKeyboard": {
@@ -1958,8 +1751,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -880,
-        -80
+        -640,
+        48
       ],
       "id": "aebeb37d-7114-4b53-8444-49ff30f897ae",
       "name": "Send a text message4",
@@ -2178,8 +1971,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        -1136,
-        432
+        -896,
+        560
       ],
       "id": "60d02cff-0c1d-4364-abb8-a7592a55ea8a",
       "name": "Update row in sheet4",
@@ -2397,8 +2190,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        -1136,
-        320
+        -896,
+        448
       ],
       "id": "ea5997e6-4310-4266-ae42-996e2b1d3c58",
       "name": "Update row in sheet1",
@@ -2616,8 +2409,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        -1136,
-        192
+        -896,
+        320
       ],
       "id": "7a74e44f-2781-4f3d-bd39-f0b70c27eb39",
       "name": "Update row in sheet5",
@@ -2630,7 +2423,7 @@
     },
     {
       "parameters": {
-        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "chatId": "={{ $('Telegram Trigger').item.json.callback_query.message.chat.id }}",
         "text": "Ai alergii/intolerante? Alege una sau apasa \"Nu am\". (Daca ai mai multe, scrie-le intr-un mesaj.)",
         "replyMarkup": "inlineKeyboard",
         "inlineKeyboard": {
@@ -2654,8 +2447,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -896,
-        320
+        -656,
+        448
       ],
       "id": "cae32e2d-3269-4ca9-a9b2-f2d427ced51d",
       "name": "Send a text message6",
@@ -2705,8 +2498,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -1360,
-        480
+        -1120,
+        608
       ],
       "id": "ab7b70c8-b8d4-4eb8-9e22-7c15e96d880a",
       "name": "Send a text message5",
@@ -2925,8 +2718,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        -1136,
-        816
+        -896,
+        944
       ],
       "id": "acb191d7-5af0-4908-8483-21dc177f5441",
       "name": "Update row in sheet6",
@@ -3144,8 +2937,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        -1136,
-        656
+        -896,
+        784
       ],
       "id": "b1e8d4c9-7493-4abb-99d1-5a0544820d13",
       "name": "Update row in sheet7",
@@ -3158,7 +2951,7 @@
     },
     {
       "parameters": {
-        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "chatId": "={{ $('Telegram Trigger').item.json.callback_query.message.chat.id }}",
         "text": "Ai preferinte alimentare? Exemple: fara prajit, fara porc, fara fast-food. Scrie-le sau raspunde: skip",
         "replyMarkup": "inlineKeyboard",
         "inlineKeyboard": {
@@ -3182,8 +2975,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -896,
-        720
+        -656,
+        848
       ],
       "id": "aed21353-b903-41a7-a4b3-be585305886c",
       "name": "Send a text message7",
@@ -3403,8 +3196,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        -1136,
-        976
+        -896,
+        1104
       ],
       "id": "7e2d0671-fa15-4a9f-8189-a8f509705842",
       "name": "Update row in sheet8",
@@ -3623,8 +3416,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.7,
       "position": [
-        -1136,
-        1120
+        -896,
+        1248
       ],
       "id": "ccc2d63f-a562-4865-81a5-700682d39456",
       "name": "Update row in sheet9",
@@ -3637,15 +3430,15 @@
     },
     {
       "parameters": {
-        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "chatId": "={{ $('Telegram Trigger').item.json.callback_query.message.chat.id }}",
         "text": "“Gata! Trimite o poza cu mancarea sau scrie /help.”",
         "additionalFields": {}
       },
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -896,
-        1040
+        -656,
+        1168
       ],
       "id": "f3af3042-af50-45e6-ac82-1af9619cc838",
       "name": "Send a text message8",
@@ -3736,8 +3529,8 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.4,
       "position": [
-        -1360,
-        304
+        -1120,
+        432
       ],
       "id": "6bb94554-b62c-4c15-b7e6-43caa76d8337",
       "name": "DIET TYPE"
@@ -3769,8 +3562,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        -1568,
-        0
+        -1328,
+        128
       ],
       "id": "1c3eb8c1-2422-4ff8-8a14-49b1e62826ac",
       "name": "IF GOAL"
@@ -3802,8 +3595,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        -1568,
-        368
+        -1328,
+        496
       ],
       "id": "450b7ad0-5360-4862-a281-9e9c8d5069b8",
       "name": "IF DIET TYPE"
@@ -3835,8 +3628,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        -1568,
-        752
+        -1328,
+        880
       ],
       "id": "1650cf5e-a74c-4f40-819b-9e226e5e0ca9",
       "name": "IF ALLERGIES"
@@ -3878,8 +3671,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        -1568,
-        1056
+        -1328,
+        1184
       ],
       "id": "ce65a36c-16dd-42ed-8661-875c4e61f4ae",
       "name": "IF PREFERENCES"
@@ -4009,8 +3802,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        -1344,
-        -880
+        -1376,
+        -816
       ],
       "id": "d2e736c4-460f-4093-9f55-b785c89c4176",
       "name": "Send a text message9",
@@ -4329,11 +4122,10 @@
                   {
                     "id": "533e79f6-a6dc-4fd7-9a52-b3a137fc68cf",
                     "leftValue": "={{ $('Edit Fields1').item.json.has_photo }}",
-                    "rightValue": "",
+                    "rightValue": "=true",
                     "operator": {
                       "type": "string",
-                      "operation": "exists",
-                      "singleValue": true
+                      "operation": "equals"
                     }
                   }
                 ],
@@ -4353,11 +4145,10 @@
                 "conditions": [
                   {
                     "leftValue": "={{ $('Edit Fields1').item.json.has_text }}",
-                    "rightValue": "",
+                    "rightValue": "=true",
                     "operator": {
                       "type": "string",
-                      "operation": "exists",
-                      "singleValue": true
+                      "operation": "equals"
                     },
                     "id": "feaa24fe-3cb6-47ff-9428-d1ae5c3bdf16"
                   }
@@ -4379,11 +4170,10 @@
                   {
                     "id": "839dd0e6-81f4-40d8-963d-3b5494104f7c",
                     "leftValue": "={{ $('Edit Fields1').item.json.has_voice }}",
-                    "rightValue": "",
+                    "rightValue": "=true",
                     "operator": {
                       "type": "string",
-                      "operation": "exists",
-                      "singleValue": true
+                      "operation": "equals"
                     }
                   }
                 ],
@@ -4404,163 +4194,6 @@
       ],
       "id": "a3171b95-fc85-4421-b34f-fdf6211406be",
       "name": "ROUTER 2"
-    },
-    {
-      "parameters": {
-        "rules": {
-          "values": [
-            {
-              "conditions": {
-                "options": {
-                  "caseSensitive": true,
-                  "leftValue": "",
-                  "typeValidation": "strict",
-                  "version": 2
-                },
-                "conditions": [
-                  {
-                    "id": "533e79f6-a6dc-4fd7-9a52-b3a137fc68cf",
-                    "leftValue": "={{ $('Edit Fields1').item.json.has_photo }}",
-                    "rightValue": "",
-                    "operator": {
-                      "type": "string",
-                      "operation": "exists",
-                      "singleValue": true
-                    }
-                  }
-                ],
-                "combinator": "and"
-              },
-              "renameOutput": true,
-              "outputKey": "Image"
-            },
-            {
-              "conditions": {
-                "options": {
-                  "caseSensitive": true,
-                  "leftValue": "",
-                  "typeValidation": "strict",
-                  "version": 2
-                },
-                "conditions": [
-                  {
-                    "leftValue": "={{ $('Edit Fields1').item.json.input_text }}",
-                    "rightValue": "",
-                    "operator": {
-                      "type": "string",
-                      "operation": "exists",
-                      "singleValue": true
-                    },
-                    "id": "feaa24fe-3cb6-47ff-9428-d1ae5c3bdf16"
-                  }
-                ],
-                "combinator": "and"
-              },
-              "renameOutput": true,
-              "outputKey": "Text"
-            },
-            {
-              "conditions": {
-                "options": {
-                  "caseSensitive": true,
-                  "leftValue": "",
-                  "typeValidation": "strict",
-                  "version": 2
-                },
-                "conditions": [
-                  {
-                    "id": "839dd0e6-81f4-40d8-963d-3b5494104f7c",
-                    "leftValue": "={{ $('Edit Fields1').item.json.has_voice }}",
-                    "rightValue": "",
-                    "operator": {
-                      "type": "string",
-                      "operation": "exists",
-                      "singleValue": true
-                    }
-                  }
-                ],
-                "combinator": "and"
-              },
-              "renameOutput": true,
-              "outputKey": "Voice Message"
-            }
-          ]
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.switch",
-      "typeVersion": 3.2,
-      "position": [
-        -2160,
-        736
-      ],
-      "id": "fc563e0a-eec4-43ed-ac3f-360c5a2455e0",
-      "name": "ROUTER "
-    },
-    {
-      "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "690b035a-cf1d-4728-b56c-8c483c9cbf7f",
-              "name": "user_id",
-              "value": "={{    $json.message?.from?.id    ?? $json.callback_query?.from?.id  }}",
-              "type": "number"
-            },
-            {
-              "id": "598b0745-4dd3-4900-9ab6-ed456d66f1c4",
-              "name": "chat_id",
-              "value": "={{ $json.callback_query.message.chat.id }}",
-              "type": "number"
-            },
-            {
-              "id": "d2971417-7cf9-4126-a920-f2e01e4ec432",
-              "name": "=input_text",
-              "value": "={{    $json.message?.text    ?? $json.callback_query?.data    ?? ''  }}",
-              "type": "string"
-            },
-            {
-              "id": "bfbdbe8d-fc70-4e52-8eff-37ca658b345a",
-              "name": "input_type",
-              "value": "={{    $json.callback_query ? 'callback' : 'message'  }}",
-              "type": "string"
-            },
-            {
-              "id": "5b811552-66f5-422c-86a3-d99eaf2dc30d",
-              "name": "has_photo",
-              "value": "={{ !!$json.message?.photo?.length }}",
-              "type": "string"
-            },
-            {
-              "id": "3d978ffc-2048-4ca6-a518-4c27cfc7e388",
-              "name": "has_voice",
-              "value": "={{ !!$json.message?.voice?.file_id }}",
-              "type": "string"
-            },
-            {
-              "id": "4262bf9c-e12e-4828-a511-94c53ace7552",
-              "name": "has_text",
-              "value": "={{ typeof $json.message?.text === 'string' && $json.message.text.trim().length > 0 }}",
-              "type": "string"
-            },
-            {
-              "id": "932a5de0-4656-4a0c-ad71-07275a1609a0",
-              "name": "input_text_restul",
-              "value": "={{    $json.callback_query?.data   ?? $json.message?.text   ?? $json.message?.caption   ?? '' }}",
-              "type": "string"
-            }
-          ]
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        -2752,
-        576
-      ],
-      "id": "42a7aee9-0922-4a0a-94f9-d16fa9917aac",
-      "name": "Edit Fields2"
     },
     {
       "parameters": {
@@ -4729,29 +4362,6 @@
     },
     {
       "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "67552183-de2e-494a-878e-c2948e8cb6bb",
-              "name": "text",
-              "type": "object",
-              "value": "={{\n  JSON.stringify(\n    JSON.parse(\n      $json[\"content\"]\n        .replace(/```(?:json)?\\s*/g, '')\n        .replace(/```/g, '')\n        .trim()\n    ),\n    null,\n    2   // pretty-print with 2-space indent\n  )\n}}\n"
-            }
-          ]
-        },
-        "options": {}
-      },
-      "id": "880d1783-4aad-4507-9f94-fc0d776361b5",
-      "name": "RECEIPT",
-      "type": "n8n-nodes-base.set",
-      "position": [
-        560,
-        -880
-      ],
-      "typeVersion": 3.4
-    },
-    {
-      "parameters": {
         "resource": "image",
         "operation": "analyze",
         "modelId": {
@@ -4781,6 +4391,245 @@
           "name": "n8n free OpenAI API credits"
         }
       }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1184,
+        -880
+      ],
+      "id": "76a463c6-f619-4f15-a3e4-c9ee47cb0c4c",
+      "name": "Send a text message13",
+      "webhookId": "da913cec-d2e1-4605-afc1-8967278f7af5",
+      "credentials": {
+        "telegramApi": {
+          "id": "briddfLecROIHf1D",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $node[\"Telegram Trigger\"].json.message.photo[$node[\"Telegram Trigger\"].json.message.photo.length - 1].file_id }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        128,
+        -880
+      ],
+      "id": "34b561ab-af38-4dc8-abe6-55bb2dd8d9e1",
+      "name": "reGet a file2",
+      "webhookId": "e6ff0a04-bfbd-48df-b693-50fd08875f7c",
+      "credentials": {
+        "telegramApi": {
+          "id": "briddfLecROIHf1D",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $node[\"Telegram Trigger\"].json.message.photo[$node[\"Telegram Trigger\"].json.message.photo.length - 1].file_id }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        128,
+        -1104
+      ],
+      "id": "056cb6f1-1e70-47c8-a3ea-d734e8419193",
+      "name": "reGet a file",
+      "webhookId": "e6ff0a04-bfbd-48df-b693-50fd08875f7c",
+      "credentials": {
+        "telegramApi": {
+          "id": "briddfLecROIHf1D",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "67552183-de2e-494a-878e-c2948e8cb6bb",
+              "name": "text",
+              "type": "string",
+              "value": "={{\n(() => {\n  const a = $json.analysis_json ?? $json;\n  const items = (a.items_json ?? a.items ?? []).slice(0, 12);\n\n  const lines = items.map((it, i) => {\n    const unit = it.unit ? ` ${it.unit}` : '';\n    const price = (it.line_total != null && !isNaN(Number(it.line_total)))\n      ? ` - ${Number(it.line_total).toFixed(2)} ${(a.currency || 'RON')}`\n      : '';\n    return `${i+1}. ${it.name} x${it.qty ?? 1}${unit}${price}`;\n  }).join('\\n');\n\n  const total = (a.total_amount != null && !isNaN(Number(a.total_amount)))\n    ? `\\n\\nTotal: *${Number(a.total_amount).toFixed(2)} ${(a.currency || 'RON')}*`\n    : '';\n\n  return `Am detectat ca e un bon.\\n\\n*Produse:*\\n${lines}${total}\\n\\nConfirmi ca e corect?`;\n})()\n}}\n"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b156c0f9-7c78-47ac-b495-94d6d9e5fa65",
+      "name": "Build Receipt Message",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        992,
+        -880
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "Poza neclara sau element cu care nu te pot ajuta",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        144,
+        -672
+      ],
+      "id": "a6ea35aa-41ff-4780-a09f-2218d3f668a4",
+      "name": "Send a text message14",
+      "webhookId": "0da89969-7e1b-4bac-82dc-bd0873c54380",
+      "credentials": {
+        "telegramApi": {
+          "id": "briddfLecROIHf1D",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $('Telegram Trigger').item.json.message.voice.file_id }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -368,
+        -176
+      ],
+      "id": "770fae93-8f45-4f68-8033-97658b37989d",
+      "name": "Get a file voice",
+      "webhookId": "59730eb8-d00f-499d-9793-c7db75eb47cd",
+      "credentials": {
+        "telegramApi": {
+          "id": "briddfLecROIHf1D",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1kGaIAW1DTnsVzJi7HeCbb-7VuohZS8YAKy-Vnxeefms",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 813328740,
+          "mode": "list",
+          "cachedResultName": "Meals",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1kGaIAW1DTnsVzJi7HeCbb-7VuohZS8YAKy-Vnxeefms/edit#gid=813328740"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "user_id",
+              "lookupValue": "={{ $('Telegram Trigger').item.json.message.from.id }}"
+            },
+            {
+              "lookupColumn": "time",
+              "lookupValue": "={{ $now.format('yyyy-MM-dd') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        352,
+        -320
+      ],
+      "id": "4744e8c9-6895-4c84-b323-aff952c51ee5",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "NoGXIKR2Wb0D1Zit",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "955a7fc8-dda1-42b1-b9a3-28b240a984c9",
+              "name": "meals_today",
+              "value": "=={{ JSON.stringify($json.data, null, 2) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        832,
+        -320
+      ],
+      "id": "df63394e-7868-4d1c-b8b5-7182f78ca8da",
+      "name": "Normalizare Agregate"
+    },
+    {
+      "parameters": {
+        "content": "Telegram Trigger primește:\n\ntext\npoză\nvoice\ncomenzi (/start, /goal, etc.)",
+        "height": 320,
+        "width": 208,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3120,
+        -176
+      ],
+      "typeVersion": 1,
+      "id": "afff8942-56f8-4488-9f2b-deabff08dbf9",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "67552183-de2e-494a-878e-c2948e8cb6bb",
+              "name": "text",
+              "type": "object",
+              "value": "={{\n  JSON.stringify(\n    JSON.parse(\n      $json[\"content\"]\n        .replace(/```(?:json)?\\s*/g, '')\n        .replace(/```/g, '')\n        .trim()\n    ),\n    null,\n    2   // pretty-print with 2-space indent\n  )\n}}\n"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "880d1783-4aad-4507-9f94-fc0d776361b5",
+      "name": "PARSING RECEIPT",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        560,
+        -880
+      ],
+      "typeVersion": 3.4
     },
     {
       "parameters": {
@@ -4966,77 +4815,11 @@
         -880
       ],
       "id": "e0a1be41-7882-4667-be47-eeb87084574d",
-      "name": "Save Food Data1",
+      "name": "Save receipt data",
       "credentials": {
         "googleSheetsOAuth2Api": {
           "id": "NoGXIKR2Wb0D1Zit",
           "name": "Google Sheets account"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
-        "text": "={{ $json.text }}",
-        "additionalFields": {}
-      },
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
-      "position": [
-        1216,
-        -896
-      ],
-      "id": "76a463c6-f619-4f15-a3e4-c9ee47cb0c4c",
-      "name": "Send a text message13",
-      "webhookId": "da913cec-d2e1-4605-afc1-8967278f7af5",
-      "credentials": {
-        "telegramApi": {
-          "id": "briddfLecROIHf1D",
-          "name": "Telegram account"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "resource": "file",
-        "fileId": "={{ $node[\"Telegram Trigger\"].json.message.photo[$node[\"Telegram Trigger\"].json.message.photo.length - 1].file_id }}",
-        "additionalFields": {}
-      },
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
-      "position": [
-        128,
-        -880
-      ],
-      "id": "34b561ab-af38-4dc8-abe6-55bb2dd8d9e1",
-      "name": "reGet a file2",
-      "webhookId": "e6ff0a04-bfbd-48df-b693-50fd08875f7c",
-      "credentials": {
-        "telegramApi": {
-          "id": "briddfLecROIHf1D",
-          "name": "Telegram account"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "resource": "file",
-        "fileId": "={{ $node[\"Telegram Trigger\"].json.message.photo[$node[\"Telegram Trigger\"].json.message.photo.length - 1].file_id }}",
-        "additionalFields": {}
-      },
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
-      "position": [
-        128,
-        -1104
-      ],
-      "id": "056cb6f1-1e70-47c8-a3ea-d734e8419193",
-      "name": "reGet a file",
-      "webhookId": "e6ff0a04-bfbd-48df-b693-50fd08875f7c",
-      "credentials": {
-        "telegramApi": {
-          "id": "briddfLecROIHf1D",
-          "name": "Telegram account"
         }
       }
     },
@@ -5048,55 +4831,20 @@
               "id": "67552183-de2e-494a-878e-c2948e8cb6bb",
               "name": "text",
               "type": "string",
-              "value": "={{\n(() => {\n  const a = $json.analysis_json ?? $json;\n  const items = (a.items_json ?? a.items ?? []).slice(0, 12);\n\n  const lines = items.map((it, i) => {\n    const unit = it.unit ? ` ${it.unit}` : '';\n    const price = (it.line_total != null && !isNaN(Number(it.line_total)))\n      ? ` - ${Number(it.line_total).toFixed(2)} ${(a.currency || 'RON')}`\n      : '';\n    return `${i+1}. ${it.name} x${it.qty ?? 1}${unit}${price}`;\n  }).join('\\n');\n\n  const total = (a.total_amount != null && !isNaN(Number(a.total_amount)))\n    ? `\\n\\nTotal: *${Number(a.total_amount).toFixed(2)} ${(a.currency || 'RON')}*`\n    : '';\n\n  return `Am detectat ca e un bon.\\n\\n*Produse:*\\n${lines}${total}\\n\\nConfirmi ca e corect?`;\n})()\n}}\n"
+              "value": "={{\n  ($json.output ?? '')\n    .replace(/\\r/g,'')\n    .replace(/\\n{3,}/g,'\\n\\n')\n    .trim()\n}}"
             }
           ]
         },
         "options": {}
       },
-      "id": "b156c0f9-7c78-47ac-b495-94d6d9e5fa65",
-      "name": "Build Receipt Message",
+      "id": "bd428ff8-a68b-471c-8a74-edcf2c5ab580",
+      "name": "Normalizare output AI agent",
       "type": "n8n-nodes-base.set",
       "position": [
-        992,
-        -880
+        1472,
+        -320
       ],
       "typeVersion": 3.4
-    },
-    {
-      "parameters": {
-        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
-        "text": "Poza neclara sau element cu care nu te pot ajuta",
-        "additionalFields": {}
-      },
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
-      "position": [
-        144,
-        -672
-      ],
-      "id": "a6ea35aa-41ff-4780-a09f-2218d3f668a4",
-      "name": "Send a text message14",
-      "webhookId": "0da89969-7e1b-4bac-82dc-bd0873c54380",
-      "credentials": {
-        "telegramApi": {
-          "id": "briddfLecROIHf1D",
-          "name": "Telegram account"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "content": "am terminat cu partea de imagine a mai ramas sa fac partea de text si transcript\nswitch ul cu text photo si voice nu merge cum trebuie"
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "position": [
-        -544,
-        -480
-      ],
-      "typeVersion": 1,
-      "id": "ddd0433a-1e43-42c3-ba24-5d6c4ac831b0",
-      "name": "Sticky Note"
     }
   ],
   "connections": {
@@ -5117,17 +4865,6 @@
           {
             "node": "Get Food Data with AI1",
             "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "OpenAI Chat Model2": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Motivation Coach AI Agent",
-            "type": "ai_languageModel",
             "index": 0
           }
         ]
@@ -5166,44 +4903,12 @@
         ]
       ]
     },
-    "Get a file1": {
-      "main": [
-        [
-          {
-            "node": "Transcribe Audio",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Edit Fields": {
       "main": [
         [
           {
-            "node": "Goal1",
+            "node": "Get row(s) in sheet",
             "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Meal History",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Merge3": {
-      "main": [
-        []
-      ]
-    },
-    "Simple Memory1": {
-      "ai_memory": [
-        [
-          {
-            "node": "Nutrient AI Agent",
-            "type": "ai_memory",
             "index": 0
           }
         ]
@@ -5224,18 +4929,7 @@
       "main": [
         [
           {
-            "node": "Merge3",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Motivation Coach AI Agent": {
-      "main": [
-        [
-          {
-            "node": "Send a text message",
+            "node": "Normalizare Agregate",
             "type": "main",
             "index": 0
           }
@@ -5246,7 +4940,7 @@
       "main": [
         [
           {
-            "node": "Send a text message1",
+            "node": "Normalizare output AI agent",
             "type": "main",
             "index": 0
           }
@@ -5260,28 +4954,6 @@
             "node": "Edit Fields",
             "type": "main",
             "index": 0
-          }
-        ]
-      ]
-    },
-    "Meal History": {
-      "main": [
-        [
-          {
-            "node": "Aggregate",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Goal1": {
-      "main": [
-        [
-          {
-            "node": "Merge3",
-            "type": "main",
-            "index": 1
           }
         ]
       ]
@@ -5701,7 +5373,7 @@
         ],
         [
           {
-            "node": "Get a file1",
+            "node": "Get a file voice",
             "type": "main",
             "index": 0
           }
@@ -5755,33 +5427,11 @@
         ]
       ]
     },
-    "RECEIPT": {
-      "main": [
-        [
-          {
-            "node": "Save Food Data1",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "GET RECEIPT DATA": {
       "main": [
         [
           {
-            "node": "RECEIPT",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Save Food Data1": {
-      "main": [
-        [
-          {
-            "node": "Build Receipt Message",
+            "node": "PARSING RECEIPT",
             "type": "main",
             "index": 0
           }
@@ -5815,6 +5465,72 @@
         [
           {
             "node": "Send a text message13",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a file voice": {
+      "main": [
+        [
+          {
+            "node": "Transcribe Audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizare Agregate": {
+      "main": [
+        [
+          {
+            "node": "Nutrient AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PARSING RECEIPT": {
+      "main": [
+        [
+          {
+            "node": "Save receipt data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save receipt data": {
+      "main": [
+        [
+          {
+            "node": "Build Receipt Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizare output AI agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message1",
             "type": "main",
             "index": 0
           }
